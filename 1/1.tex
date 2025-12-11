@@ -1,0 +1,111 @@
+\documentclass[paper=a4,landscape,twocolumn]{jlreq}
+\pagestyle{empty}
+\usepackage[margin=10truemm]{geometry}
+
+\usepackage[no-math,scale=1,haranoaji]{luatexja-preset}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\newjfontfamily{\haranoajiLt}{HaranoAjiGothic-Light}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{raster,skins}
+
+\usepackage{tikz}
+
+\usepackage[explicit]{titlesec}
+\titleformat{\section}[hang]{\Large\gtfamily}{}{0pt}{\titleline[c]{#1}\vspace{4pt}\titlerule}{}
+\titleformat{\subsection}{\gtfamily}{}{0pt}{\titleline[l]{\faFlask\ #1}\vspace{-10px}}{}
+
+\usepackage{ulem}
+\usepackage{fontawesome5}
+\usepackage{url}
+
+\begin{document}
+\setlength{\columnseprule}{0.4pt}
+
+% ↓↓↓↓↓タイトル
+\begin{tcbitemize}[raster columns=2,raster force size=false]
+  \tcbitem[enhanced,height=2.5cm,width=2.5cm,colframe=white,sharp corners,coltext=white,halign = center,valign=center,colback=black!75!white,
+            underlay={\begin{tcbclipinterior}\node[white] at (0.5,2){\haranoajiLt\small 第};\end{tcbclipinterior}},
+            underlay={\begin{tcbclipinterior}\node[white] at (2,0.5){\haranoajiLt\small 回};\end{tcbclipinterior}}]
+    {\fontsize{45pt}{45pt}\selectfont \textit{1}}
+  \tcbitem[enhanced,rightrule=0pt,leftrule=0pt,toprule=3pt,bottomrule=3pt,sharp corners,height=1.3cm,colback=white,valign=center,width=10cm
+  ,underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south west)--(interior.north west);\end{tcbclipinterior}},
+   underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south east)--(interior.north east);\end{tcbclipinterior}}]
+    {{\huge\haranoajiLt 科学部通信}\hfill 2025/12/12}
+\end{tcbitemize}
+% ↑↑↑↑↑タイトル
+
+\section{文化祭お疲れさまでした！}
+「Conical Chemical」は{\large 体験部門優秀賞}を受賞しました！！！
+
+文化祭作業に参加してくれた皆さん，シフトに来てくれた皆さん，ご協力ありがとうございました＆お疲れさまでした！
+
+この文化祭をもって，75期高2の先輩は引退となります。今までありがとうございました。それに伴い，76期新執行部が発足します。よろしくお願いします。
+
+\section{新執行部決め}
+2026年度の新執行部を決定します。役職は以下の通りです。わからないことがあれば執行部の人に聞いてください。\newline
+
+\begin{center}
+  \begin{tabular}{|r|c|c|c|c|}\hline
+    &76th & 77th & 78th & 79th \\ \hline
+    部長&相澤 珀人&丸野 舜一郎&森岡 豊& \\ \hline
+    キャプテン&&& \shortstack{花木 祐哉\\月岡 紘基} &  \\ \hline
+    会計&相川 和樹&&藤原俊& \\ \hline
+    デコ責&& \shortstack{五島 進太郎\\篠原 佑斗} && \\ \hline
+    実験教室担当&平川 耀&&竹本 想大& \\ \hline
+    レク担当&&梅基 眞& & \\ \hline
+    新歓担当&& \shortstack{柏田 駿太朗\\松本 隼} & & \shortstack{青木 陽奏\\宜保 健吾} \\ \hline
+  \end{tabular}
+\end{center}
+
+\vspace{5pt}
+わからないことがあったら76期・77期執行部に訊いてください！
+
+\section{今後の予定}
+  \subsection{75期を送る会}
+    {\large 12月15日}に75期を送る会を実施します。顧問の許可が得られれば久々のチーズ焼き（五島焼き）を食べながらビンゴ大会という形式にしようと思っています。元素記号を確認しておいた方がいいかも？また、ついでに部内戦も復活させようと考えています。過去の部内戦を経験した部員はいないのでどのように実施するか暗中模索ですが、今後も改善していきます。日程は12月末を予定していますが、具体的に決まり次第メーリスで連絡します。
+  \subsection{研究活動}
+    これから春休みまでは目立ったイベントのない期間に入ります。
+      貴重な研究活動を進める機会ですので，是非有効活用しましょう！
+    普段から「こんな実験してみたいな〜」と思っていたことがあれば、先輩や顧問に相談したりしてやってみましょう。
+    なお、{\large 電子工作}に興味がある方は柏田か松本まで！主にC言語を使って作りたいものを作れます。現在はドローンを製作中です。
+   
+  \subsection{アカデメイア}
+  2026年3月28日（土）にアカデメイアが開催されます。今年のテーマは『電池』です。練習の日程などは後日配信します、参加希望調査を行うので、次のページのフォームに答えてください。
+ \newpage
+  \subsection{新歓}
+    77期，80期の新入生を歓迎する会です。4ヶ月後か...と思うかもしれませんが一瞬なので、今のうちから写真をたくさん撮っておいてくれると嬉しいです。
+    また、新入生歓迎会の時に例年通り実験ショーを行います。文化祭の使い回しでもいいので、ネタを用意しておきましょう。
+
+\section{その他連絡}
+  \subsection{メーリスを作りました}
+  科学部の部員全員にメールを送れるようにしていますが、もしメールが届いていない場合は五島まで。
+  （メーリスはメーリングリストの略で、複数の人へ同じメールを一斉に配信できる仕組みのことです）
+    \subsection{科学部フォルダを作りました}
+一年を通じた活動をまとめられるよう、科学部フォルダを作りました。大体の機能は使えると思います。
+
+\section{残留のルール}
+昨年度までのルールを今年度も適用します。
+午後五時までは申請なしに活動できますが、午後六時まで活動したいときは残留責任者（残責）にその旨を16時ごろまでに伝えてください。
+
+  \section{2026年度文化祭テーマ案募集}
+    参考までにここ数年の科学部のデコタイトルを紹介します。
+    \begin{itemize}
+      \item 2025：「Conical Chemical」
+      \item 2024：「祭宴」
+      \item 2023：「祭エンス」
+      \item 2022：「彩エンス」
+      \item 2021：「FeSTiVAl」
+      \item 2020：「科学日和」
+      \item 2019：「LOVEratory」
+    \end{itemize}
+    
+ \begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=85mm]{dbukai.png}
+\caption{各種QRコード}
+\end{center}
+\end{figure}
+  \rightline{（文責：五島 及び 松本）}
+\end{document}

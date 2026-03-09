@@ -1,0 +1,184 @@
+\documentclass[a4paper,landscape]{article}
+\usepackage{luatexja}
+\usepackage[margin=1cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calendar, shadows}
+
+% --- フォント設定 (ゴシック体を基本にする) ---
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- サイズ設定（ここを変更すると全体が変わります） ---
+\def\CellWidth{3.8cm}
+\def\CellHeight{3.2cm}
+
+% --- 色の定義 (モダンパステル) ---
+\definecolor{colWeekendSat}{HTML}{E8F0FE} % 薄い青
+\definecolor{colWeekendSun}{HTML}{FCE8E6} % 薄い赤
+\definecolor{colEventFill}{HTML}{FFF8E1}  % 薄い黄色
+\definecolor{colHeaderBg}{HTML}{5F6368}   % ヘッダー背景（ダークグレー）
+\definecolor{colHeaderText}{HTML}{FFFFFF} % ヘッダー文字
+\definecolor{colDateText}{HTML}{3C4043}   % 日付文字色
+\definecolor{colRedText}{HTML}{D93025}    % 休日文字色
+\definecolor{colBlueText}{HTML}{1967D2}   % 土曜文字色
+
+% --- スタイル定義 ---
+\tikzset{
+    % 日付セルの基本スタイル
+    day node/.style={
+        minimum width=\CellWidth,
+        minimum height=\CellHeight,
+        draw=gray!30,       % 枠線を薄く
+        line width=0.5pt,
+        anchor=north west,
+        align=left,         % 左揃え
+        inner sep=0.5em,    % 余白
+        font=\bfseries\Large\color{colDateText},
+        fill=white          % デフォルトは白
+    },
+    % 予定のテキストスタイル
+    note/.style={
+        font=\normalfont\small,
+        anchor=north west,
+        text width=\CellWidth-0.6cm, % セル幅に合わせて調整
+        align=left,
+        xshift=0.3cm,
+        yshift=-0.9cm, % 日付の下に配置
+        color=black!80
+    },
+    % 曜日ヘッダーのスタイル
+    header label/.style={
+        font=\bfseries,
+        text=colHeaderText,
+        anchor=center
+    }
+}
+
+% --- 休日・イベントロジック ---
+\newcommand{\ApplyHolidayStyles}{%
+    if (equals=2026-02-03) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-04) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-05) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-13) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-14) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-15) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-24) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-25) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-26) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-27) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-28) [nodes={fill=colWeekendSun, text=colRedText}]%
+      if (equals=2026-03-01) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-02) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-03) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-04) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-05) [nodes={fill=colWeekendSun, text=colRedText}]%
+}
+
+\newcommand{\InsertEvents}{%
+    if (equals=2026-01-13) { \node[note] {活動可}; }%
+    if (equals=2026-01-15) { \node[note] {活動可}; }%
+    if (equals=2026-01-16) { \node[note] {活動可}; }%
+    if (equals=2026-01-20) { \node[note] {活動可 }; }%
+    if (equals=2026-01-22) { \node[note] {活動可 }; }%
+    if (equals=2026-01-23) { \node[note] {活動可 }; }%
+    if (equals=2026-01-27) { \node[note] {活動可 }; }%
+    if (equals=2026-01-29) { \node[note] {ロードレース予備日 }; }%
+    if (equals=2026-02-17) { \node[note] {活動可 }; }%
+    if (equals=2026-02-19) { \node[note] {活動可 }; }%
+    if (equals=2026-02-20) { \node[note] { 活動可 }; }%
+    if (equals=2026-03-10) { \node[note] {ロードレース予備日 }; }%
+    if (equals=2026-03-12) { \node[note] {筑駒アカデメイア }; }%
+    if (equals=2026-03-13) { \node[note] {活動可 }; }%
+    if (equals=2026-03-16) { \node[note] {活動可 }; }%
+    if (equals=2026-03-18) { \node[note] {活動可 }; }%
+    if (equals=2026-03-19) { \node[note] {活動可 }; }%
+    if (equals=2026-03-24) { \node[note] {活動可 }; }%
+    if (equals=2026-03-26) { \node[note] {活動可 }; }%
+    if (equals=2026-03-27) { \node[note] {活動可 }; }
+    if (equals=2026-03-28) { \node[note] {本番 }; }
+}
+
+% --- 曜日ヘッダー描画用マクロ ---
+\newcommand{\DrawHeader}{
+    % ヘッダーの背景帯
+    \fill[colHeaderBg, rounded corners=2pt] (0, 0.2) rectangle (7*\CellWidth, 1.0);
+    % 曜日名
+    \foreach \d/\name/\c in {0/日/colWeekendSun, 1/月/white, 2/火/white, 3/水/white, 4/木/white, 5/金/white, 6/土/colWeekendSat} {
+        \node[header label, text=\c] at (\d*\CellWidth + \CellWidth/2, 0.6) {\name};
+    }
+}
+
+\begin{document}
+\pagestyle{empty}
+\centering
+
+% ===== 1月 =====
+\begin{tikzpicture}
+    % タイトル
+    \node[font=\fontsize{24}{0}\selectfont\bfseries, anchor=west, color=colDateText] at (0, 1.8) {2026 \large 1月};
+    
+    % 曜日ヘッダー
+    \DrawHeader
+
+    % カレンダー本体
+    \calendar [
+        dates=2026-01-01 to 2026-01-31,
+        week list,
+        day xshift=\CellWidth,
+        day yshift=\CellHeight,
+        %day text={\%d0-}, % 日付だけを表示（左上配置のため標準テキスト使用）
+    ]
+    if (Sunday)   [nodes={fill=colWeekendSun, text=colRedText}]
+    if (Saturday) [nodes={fill=colWeekendSat, text=colBlueText}]
+    \ApplyHolidayStyles
+    if (all) { 
+        \node[day node] {\tikzdaytext}; 
+    }
+    \InsertEvents
+    ;
+\end{tikzpicture}
+
+\newpage
+
+% ===== 2月 =====
+\begin{tikzpicture}
+    \node[font=\fontsize{24}{0}\selectfont\bfseries, anchor=west, color=colDateText] at (0, 1.8) {2026 \large 2月};
+    \DrawHeader
+
+    \calendar [
+        dates=2026-02-01 to 2026-02-28,
+        week list,
+        day xshift=\CellWidth,
+        day yshift=\CellHeight,
+        day text={\%d0-}
+    ]
+    if (Sunday)   [nodes={fill=colWeekendSun, text=colRedText}]
+    if (Saturday) [nodes={fill=colWeekendSat, text=colBlueText}]
+    \ApplyHolidayStyles
+    if (all) { \node[day node] {\tikzdaytext}; }
+    \InsertEvents
+    ;
+\end{tikzpicture}
+
+\newpage
+
+% ===== 3月 =====
+\begin{tikzpicture}
+    \node[font=\fontsize{24}{0}\selectfont\bfseries, anchor=west, color=colDateText] at (0, 1.8) {2026 \large 3月};
+    \DrawHeader
+
+    \calendar [
+        dates=2026-03-01 to 2026-03-31,
+        week list,
+        day xshift=\CellWidth,
+        day yshift=\CellHeight,
+        day text={\%d0-}
+    ]
+    if (Sunday)   [nodes={fill=colWeekendSun, text=colRedText}]
+    if (Saturday) [nodes={fill=colWeekendSat, text=colBlueText}]
+    \ApplyHolidayStyles
+    if (all) { \node[day node] {\tikzdaytext}; }
+    \InsertEvents
+    ;
+\end{tikzpicture}
+
+\end{document}

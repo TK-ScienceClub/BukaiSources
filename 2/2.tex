@@ -1,0 +1,243 @@
+\documentclass[paper=a4,landscape,twocolumn]{jlreq}
+\pagestyle{empty}
+\usepackage[margin=10truemm]{geometry}
+\usepackage{luatexja}
+\usepackage[no-math,scale=1,haranoaji]{luatexja-preset}
+\usepackage[T1]{fontenc}
+\usepackage{newpxtext}
+\usepackage{calligra}
+% {ECFJD 2}
+%\usepackage{emerald}
+% \textcalligra{2}
+\newjfontfamily{\haranoajiLt}{HaranoAjiGothic-Light}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{raster,skins}
+
+\usepackage{tikz}
+
+\usepackage[explicit]{titlesec}
+\titleformat{\section}[hang]{\Large\gtfamily}{}{0pt}{\titleline[c]{#1}\vspace{4pt}\titlerule}{}
+\titleformat{\subsection}{\gtfamily}{}{0pt}{\titleline[l]{\faFlask\ #1}\vspace{-10px}}{}
+
+\usepackage{ulem}
+\usepackage{fontawesome5}
+\usepackage{url}
+
+\setlength{\columnseprule}{0.4pt}
+
+\usetikzlibrary{calendar, shadows}
+
+% --- フォント設定 (ゴシック体を基本にする) ---
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- サイズ設定（ここを変更すると全体が変わります） ---
+\def\CellWidth{3.8cm}
+\def\CellHeight{3.2cm}
+
+% --- 色の定義 (モダンパステル) ---
+\definecolor{colWeekendSat}{HTML}{E8F0FE} % 薄い青
+\definecolor{colWeekendSun}{HTML}{FCE8E6} % 薄い赤
+\definecolor{colEventFill}{HTML}{FFF8E1}  % 薄い黄色
+\definecolor{colHeaderBg}{HTML}{5F6368}   % ヘッダー背景（ダークグレー）
+\definecolor{colHeaderText}{HTML}{FFFFFF} % ヘッダー文字
+\definecolor{colDateText}{HTML}{3C4043}   % 日付文字色
+\definecolor{colRedText}{HTML}{D93025}    % 休日文字色
+\definecolor{colBlueText}{HTML}{1967D2}   % 土曜文字色
+
+% --- スタイル定義 ---
+\tikzset{
+    % 日付セルの基本スタイル
+    day node/.style={
+        minimum width=\CellWidth,
+        minimum height=\CellHeight,
+        draw=gray!30,       % 枠線を薄く
+        line width=0.5pt,
+        anchor=north west,
+        align=left,         % 左揃え
+        inner sep=0.5em,    % 余白
+        font=\bfseries\Large\color{colDateText},
+        fill=white          % デフォルトは白
+    },
+    % 予定のテキストスタイル
+    note/.style={
+        font=\normalfont\small,
+        anchor=north west,
+        text width=\CellWidth-0.6cm, % セル幅に合わせて調整
+        align=left,
+        xshift=0.3cm,
+        yshift=-0.9cm, % 日付の下に配置
+        color=black!80
+    },
+    % 曜日ヘッダーのスタイル
+    header label/.style={
+        font=\bfseries,
+        text=colHeaderText,
+        anchor=center
+    }
+}
+
+% --- 休日・イベントロジック ---
+\newcommand{\ApplyHolidayStyles}{%
+    if (equals=2026-02-03) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-04) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-05) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-13) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-14) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-15) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-24) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-25) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-26) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-27) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-02-28) [nodes={fill=colWeekendSun, text=colRedText}]%
+      if (equals=2026-03-01) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-02) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-03) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-04) [nodes={fill=colWeekendSun, text=colRedText}]%
+    if (equals=2026-03-05) [nodes={fill=colWeekendSun, text=colRedText}]%
+}
+
+\newcommand{\InsertEvents}{%
+    if (equals=2026-01-13) { \node[note] {活動可}; }%
+    if (equals=2026-01-15) { \node[note] {活動可}; }%
+    if (equals=2026-01-16) { \node[note] {活動可}; }%
+    if (equals=2026-01-20) { \node[note] {活動可 }; }%
+    if (equals=2026-01-22) { \node[note] {活動可 }; }%
+    if (equals=2026-01-23) { \node[note] {活動可 }; }%
+    if (equals=2026-01-27) { \node[note] {活動可 }; }%
+    if (equals=2026-01-29) { \node[note] {ロードレース予備日 }; }%
+    if (equals=2026-02-17) { \node[note] {活動可 }; }%
+    if (equals=2026-02-19) { \node[note] {活動可 }; }%
+    if (equals=2026-02-20) { \node[note] { 活動可 }; }%
+    if (equals=2026-03-10) { \node[note] {ロードレース予備日 }; }%
+    if (equals=2026-03-12) { \node[note] {筑駒アカデメイア }; }%
+    if (equals=2026-03-13) { \node[note] {活動可 }; }%
+    if (equals=2026-03-16) { \node[note] {活動可 }; }%
+    if (equals=2026-03-18) { \node[note] {活動可 }; }%
+    if (equals=2026-03-19) { \node[note] {活動可 }; }%
+    if (equals=2026-03-24) { \node[note] {活動可 }; }%
+    if (equals=2026-03-26) { \node[note] {活動可 }; }%
+    if (equals=2026-03-27) { \node[note] {活動可 }; }
+    if (equals=2026-03-28) { \node[note] {本番 }; }
+}
+
+% --- 曜日ヘッダー描画用マクロ ---
+\newcommand{\DrawHeader}{
+    % ヘッダーの背景帯
+    \fill[colHeaderBg, rounded corners=2pt] (0, 0.2) rectangle (7*\CellWidth, 1.0);
+    % 曜日名
+    \foreach \d/\name/\c in {0/日/colWeekendSun, 1/月/white, 2/火/white, 3/水/white, 4/木/white, 5/金/white, 6/土/colWeekendSat} {
+        \node[header label, text=\c] at (\d*\CellWidth + \CellWidth/2, 0.6) {\name};
+    }
+}
+
+\begin{document}
+
+% ↓↓↓↓↓タイトル
+\begin{tcbitemize}[raster columns=2,raster force size=false]
+  \tcbitem[enhanced,height=2.5cm,width=2.5cm,colframe=white,sharp corners,coltext=white,halign = center,valign=center,colback=black!75!white,
+            underlay={\begin{tcbclipinterior}\node[white] at (0.5,2){\haranoajiLt\small 第};\end{tcbclipinterior}},
+            underlay={\begin{tcbclipinterior}\node[white] at (2,0.5){\haranoajiLt\small 回};\end{tcbclipinterior}}]
+    {\fontsize{45pt}{45pt}\selectfont \textit{2}}
+  \tcbitem[enhanced,rightrule=0pt,leftrule=0pt,toprule=3pt,bottomrule=3pt,sharp corners,height=1.3cm,colback=white,valign=center,width=10cm
+  ,underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south west)--(interior.north west);\end{tcbclipinterior}},
+   underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south east)--(interior.north east);\end{tcbclipinterior}}]
+    {{\huge\haranoajiLt 科学部通信}\hfill 2026/1/16}
+\end{tcbitemize}
+% ↑↑↑↑↑タイトル
+\section{諸連絡}
+筑駒科学部は、2026年3月28日(土)の筑駒アカデメイアに参加することになりました。今回のテーマは、「電池」です。
+
+現在参加希望フォームの回答率が芳しくございません。前回の部会資料でも掲載しましたが、裏ページの\texttt{QR}コードよりご回答をよろしくお願いいたします。回答後でも編集できるようにしておりますので、ご協力のほどお願い申し上げます。
+
+\section{練習予定}
+卒業式よりも後ということもあり、実感が湧かないかもしれませんが、3学期は入試期間と期末考査があるので活動できる期間が限られています。さらに、途中でロードレースや弁論大会もあるため、大幅な間隔が空いてしまいます。参加したい・するかもしれない人はもちろん、興味がある人はみんなできるだけ多く練習に来てください。
+
+\newpage
+\begin{center}
+% ===== 1月 =====
+\begin{tikzpicture}[scale=0.5, transform shape]
+    % タイトル
+    \node[font=\fontsize{24}{0}\selectfont\bfseries, anchor=west, color=colDateText] at (0, 1.8) {2026 \large 1月};
+    
+    % 曜日ヘッダー
+    \DrawHeader
+
+    % カレンダー本体
+    \calendar [
+        dates=2026-01-01 to 2026-01-31,
+        week list,
+        day xshift=\CellWidth,
+        day yshift=\CellHeight,
+        %day text={\%d0-}, % 日付だけを表示（左上配置のため標準テキスト使用）
+    ]
+    if (Sunday)   [nodes={fill=colWeekendSun, text=colRedText}]
+    if (Saturday) [nodes={fill=colWeekendSat, text=colBlueText}]
+    \ApplyHolidayStyles
+    if (all) { 
+        \node[day node] {\tikzdaytext}; 
+    }
+    \InsertEvents
+    ;
+\end{tikzpicture}
+% ===== 2月 =====
+\begin{tikzpicture}[scale=0.5, transform shape]
+    \node[font=\fontsize{24}{0}\selectfont\bfseries, anchor=west, color=colDateText] at (0, 1.8) {2026 \large 2月};
+    \DrawHeader
+
+    \calendar [
+        dates=2026-02-01 to 2026-02-28,
+        week list,
+        day xshift=\CellWidth,
+        day yshift=\CellHeight,
+        day text={\%d0-}
+    ]
+    if (Sunday)   [nodes={fill=colWeekendSun, text=colRedText}]
+    if (Saturday) [nodes={fill=colWeekendSat, text=colBlueText}]
+    \ApplyHolidayStyles
+    if (all) { \node[day node] {\tikzdaytext}; }
+    \InsertEvents
+    ;
+\end{tikzpicture}
+
+\newpage
+
+% ===== 3月 =====
+\begin{tikzpicture}[scale=0.5, transform shape]
+    \node[font=\fontsize{24}{0}\selectfont\bfseries, anchor=west, color=colDateText] at (0, 1.8) {2026 \large 3月};
+    \DrawHeader
+
+    \calendar [
+        dates=2026-03-01 to 2026-03-31,
+        week list,
+        day xshift=\CellWidth,
+        day yshift=\CellHeight,
+        day text={\%d0-}
+    ]
+    if (Sunday)   [nodes={fill=colWeekendSun, text=colRedText}]
+    if (Saturday) [nodes={fill=colWeekendSat, text=colBlueText}]
+    \ApplyHolidayStyles
+    if (all) { \node[day node] {\tikzdaytext}; }
+    \InsertEvents
+    ;
+\end{tikzpicture}
+\end{center}
+\section{その他再連絡}
+  \subsection{再・メーリスを作りました}
+  前日にこの内容を配信できているかと思いますが、\textbf{もし通知が来ていなかったら}、五島までお願いします。
+  （メーリスはメーリングリストの略で、複数の人へ同じメールを一斉に配信できる仕組みのことです）
+    \subsection{再・科学部フォルダを作りました}
+一年を通じた活動をまとめられるよう、科学部フォルダを作りました。大体の機能は使えると思います。アカデメイアの情報については、\texttt{/フォルダ/6.実験教室/アカデメイア} から閲覧できます。
+\subsection{OB会を開催します}
+春休み中に、OB会を開催する予定です。後々メーリスで内容を配信しますが、基本的には部員は参加してください。OBの方と交流するだけなので、用意は必要ありません。お菓子おいしいよ。
+\subsection{新歓の準備をしよう}
+アカデメイアが終わったら、たった2週間で新入生が入学してきます。今年も新入生歓迎部会及び実験ショーを行います。基本的に実験ショーは文化祭のものを流用してもいいですが、お客さんは長い長い受験戦争を勝ち残った方々なので、何を聞かれても答えられるようにしておくとかっこいいですね。昨年度の資料は\texttt{/フォルダ/10. 過去資料/過去資料リンク/2025/7.新歓} から閲覧できます。
+
+ \begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=40mm]{dbukai.png}
+\caption{各種QRコード}
+\end{center}
+\end{figure}
+  \rightline{（文責：五島 及び 松本）}
+\end{document}

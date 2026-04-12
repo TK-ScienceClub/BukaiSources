@@ -1,0 +1,79 @@
+\documentclass[paper=a4,landscape,twocolumn]{jlreq}
+\pagestyle{empty}
+\usepackage[margin=10truemm]{geometry}
+\usepackage{luatexja}
+\usepackage[no-math,scale=1,haranoaji]{luatexja-preset}
+\usepackage[T1]{fontenc}
+\usepackage{ascmac}
+\usepackage{ulem}
+\usepackage{newpxtext}
+\usepackage{calligra}
+\newjfontfamily{\haranoajiLt}{HaranoAjiGothic-Light}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{raster,skins}
+
+\usepackage{tikz}
+
+\usepackage[explicit]{titlesec}
+\titleformat{\section}[hang]{\Large\gtfamily}{}{0pt}{\titleline[c]{#1}\vspace{4pt}\titlerule}{}
+\titleformat{\subsection}{\gtfamily}{}{0pt}{\titleline[l]{\faFlask\ #1}\vspace{-10px}}{}
+
+\usepackage{ulem}
+\usepackage{fontawesome5}
+\usepackage{url}
+
+\setlength{\columnseprule}{0.4pt}
+
+\usetikzlibrary{calendar, shadows}
+
+% --- フォント設定 (ゴシック体を基本にする) ---
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- サイズ設定（ここを変更すると全体が変わります） ---
+\def\CellWidth{3.8cm}
+\def\CellHeight{3.2cm}
+
+\begin{document}
+
+% ↓↓↓↓↓タイトル
+\begin{tcbitemize}[raster columns=2,raster force size=false]
+  \tcbitem[enhanced,height=2.5cm,width=2.5cm,colframe=white,sharp corners,coltext=white,halign = center,valign=center,colback=black!75!white,
+            underlay={\begin{tcbclipinterior}\node[white] at (0.5,2){\haranoajiLt\small };\end{tcbclipinterior}},
+            underlay={\begin{tcbclipinterior}\node[white] at (2,0.5){\haranoajiLt\small };\end{tcbclipinterior}}]
+    {\fontsize{45pt}{45pt}\selectfont \textit{ \subsection{}}}
+  \tcbitem[enhanced,rightrule=0pt,leftrule=0pt,toprule=3pt,bottomrule=3pt,sharp corners,height=1.3cm,colback=white,valign=center,width=10cm
+  ,underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south west)--(interior.north west);\end{tcbclipinterior}},
+   underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south east)--(interior.north east);\end{tcbclipinterior}}]
+    {{\huge\haranoajiLt 筑駒アカデメイア}\hfill 2026/3/28}
+\end{tcbitemize}
+% ↑↑↑↑↑タイトル
+\section{お知らせ}
+　3学期も終わり、いよいよ新学期が始まります。このままではノートのスペースが足りなくなるため、75期以上の使用した実験ノートをすべてデジタル化した上で処分することになりました。\scalebox{1}[1.1]{デジタル化されたノートは、$QR$コードからご覧いただけます。}
+
+\section{筑駒アカデメイアについて}
+　当日は\textbf{3月28日(土)}なので、あとわずか2週間ほどしかありません。当日参加予定の方は、なるべく多く練習に来てください。ご協力よろしくお願いいたします。以前も連絡したように、今回のテーマは\textbf{「電池」}です。
+
+\newpage
+\section{今後の予定}
+\subsection{アカデメイア当日のスケジュール}
+　当日は\textbf{午前10時}に来てください。清掃・準備を行いますが、リハーサルをする時間がないので前日までに資料はよく読んでおいてください。資料は前日くらいに折り込みを行うので、その時に配布予定です。
+
+当日は13時から15時まで活動(途中休憩あり)、15時半から反省会という流れになります。筆記用具を持参しましょう。$QR$コードに先輩のアドバイスがあります。
+
+\subsection{OB会}
+　毎年恒例のOB会が、\textbf{4月5日(日)}に開催されることになりました。任意参加ですが、OBの方と交流できるので来ることをお勧めします。基本的に準備は必要ありませんが、掃除・買い出しなどをするので、午前中に集まってもらう予定です。\uwave{お菓子おいしいよ。}
+
+\subsection{新歓}
+　新歓まで1ヶ月ほどありますが、アカデメイアの兼ね合いもあり練習する時間はあまりありません。
+
+当日は文化祭の時のように展示、体験、実験ショーを行います。
+ネタは文化祭の時のままでもいいので、発表のレベルと発表の
+クオリティを挙げておくといいでしょう。(新入生に何を聞かれても答えられるようにしておくと\textbf{かっこいいよ!})
+
+新歓オリエンテーション登壇予定者は、生徒会・自治会からの指示に従って準備を進めてください。
+
+また、それにともない、やりたい企画がありましたら、執行部までご連絡ください。新入生が楽しめる企画を考えていきましょう。{\P}
+
+  \rightline{（文責：\reflectbox{五島 及び 松本}）}
+\end{document}

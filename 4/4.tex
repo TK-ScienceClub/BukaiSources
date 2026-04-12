@@ -1,0 +1,110 @@
+\documentclass[paper=a4,landscape,twocolumn]{jlreq}
+\pagestyle{empty}
+\usepackage[margin=10truemm]{geometry}
+\usepackage{luatexja}
+\usepackage[no-math,scale=1,haranoaji]{luatexja-preset}
+\usepackage[T1]{fontenc}
+\usepackage{ascmac}
+\usepackage{ulem}
+\usepackage{newpxtext}
+\usepackage{calligra}
+% {ECFJD 2}
+%\usepackage{emerald}
+% \textcalligra{2}
+\newjfontfamily{\haranoajiLt}{HaranoAjiGothic-Light}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{raster,skins}
+
+\usepackage{tikz}
+
+\usepackage[explicit]{titlesec}
+\titleformat{\section}[hang]{\Large\gtfamily}{}{0pt}{\titleline[c]{#1}\vspace{4pt}\titlerule}{}
+\titleformat{\subsection}{\gtfamily}{}{0pt}{\titleline[l]{\faFlask\ #1}\vspace{-10px}}{}
+
+\usepackage{ulem}
+\usepackage{fontawesome5}
+\usepackage{url}
+
+\setlength{\columnseprule}{0.4pt}
+
+\usetikzlibrary{calendar, shadows}
+
+% --- フォント設定 (ゴシック体を基本にする) ---
+\renewcommand{\familydefault}{\sfdefault}
+
+% --- サイズ設定（ここを変更すると全体が変わります） ---
+\def\CellWidth{3.8cm}
+\def\CellHeight{3.2cm}
+
+\begin{document}
+
+% ↓↓↓↓↓タイトル
+\begin{tcbitemize}[raster columns=2,raster force size=false]
+  \tcbitem[enhanced,height=2.5cm,width=2.5cm,colframe=white,sharp corners,coltext=white,halign = center,valign=center,colback=black!75!white,
+            underlay={\begin{tcbclipinterior}\node[white] at (0.5,2){\haranoajiLt\small 第};\end{tcbclipinterior}},
+            underlay={\begin{tcbclipinterior}\node[white] at (2,0.5){\haranoajiLt\small 回};\end{tcbclipinterior}}]
+    {\fontsize{45pt}{45pt}\selectfont \textit{4}}
+  \tcbitem[enhanced,rightrule=0pt,leftrule=0pt,toprule=3pt,bottomrule=3pt,sharp corners,height=1.3cm,colback=white,valign=center,width=10cm
+  ,underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south west)--(interior.north west);\end{tcbclipinterior}},
+   underlay={\begin{tcbclipinterior}\draw[white,line width=1pt](interior.south east)--(interior.north east);\end{tcbclipinterior}}]
+    {{\huge\haranoajiLt 科学部通信}\hfill 2026/4/23}
+\end{tcbitemize}
+% ↑↑↑↑↑タイトル
+\section{ご入学おめでとうございます！}
+　新入部員のみなさん、筑駒へようこそ！いろんな部活がある中で、科学部の新歓に来ていただきありがとうございます。まずは科学部の活動について、ざっくり説明いたします。
+
+\subsection{科学部ってどんなことをしているの？}
+　基本的には毎週火・木・金曜日活動しており、本に載っている実験
+をしたり、好きなものを電子工作で作ったり、自分でテーマを探して研究したりしています。さらに、科学部の一大行事である文化祭の他に、小学生を対象にした実験教室、他校との交流会やOB会、レクなどがあり、それに伴った活動も行います。
+
+\subsection{どれくらい来ればいい？兼部は？}
+　来たいだけ来てください！もちろん兼部も大歓迎で、兼部していない部員はいないと思います。他の部活や行事などで忙しい時は仕方ありませんが、週に1回来てもらえたら嬉しいです。
+
+\subsection{わからないことがあったら？}
+困った時には執行部に頼ってください！科学部の先輩はみんな優しいので、質問したら丁寧に教えてくれると思います。
+
+\subsection{連絡方法は？}
+通常は主にLINEグループで連絡をとっています。執行部からの案内はメーリス、顧問からの案内はClassroomで行うことが多いです。入部したい！という人は、ぜひLINEグループに入ってください。
+
+\subsection{資料は？}
+裏面にある\texttt{QR}コードから、科学部の年間を通じた資料をまとめたGoogle Driveのフォルダにアクセスできます。ぜひ確認してみてください。
+
+\section{科学部の主な行事}
+\subsection{通常活動}
+イベントが多いとはいえ、主に占めるのは通常活動です。化学実験をするもよし、電子工作をするもよし、好きなこと探求するもよし。困ったときは面白そうなことをやってる人のところに行って話を聞いてみましょう。
+
+\subsection{文化祭}
+主に展示、体験、実験ショーに分かれる花形です。10月下旬にありますが、夏休み前から命削ってやります。自分の成果を発表できる貴重な場です。
+
+\subsection{実験教室}
+駒場小サマースクール(7月下旬)、大子町実験教室(11月上旬 \bullet 高校生のみ)、筑駒アカデメイア(3月下旬)の3つがあります。小学生20名程度を対象に、授業を行うイベントです。毎年テーマがあり、それに沿った実験教室を行います。
+
+\subsection{他校との交流会}
+他校の科学部の学生と交流します。今年も実施する予定ですが、日程は未定です。決まり次第お知らせします。
+
+\subsection{OB会}
+毎年3月末にOBを呼んで交流をします。各方面で活躍されているOBの話を聞いたり、お菓子をたくさん食べたりすることができます。
+
+\subsection{レク}
+年に数回、部員同士の交流を深めるためのレクを行います。内容はその時々で変わりますが、みんなで楽しめるものを企画しています。基本的には班分けをして、ミッションをどれくらいクリアできるかを競う形にしようと思っています。
+
+\section{残留のルール}
+昨年度と同様のルールを今年度も適用します。
+\begin{itemize}
+\item 午後5時までは、申請なしで活動できます。
+\item 午後6時まで活動する際は、残留届を出す必要があります。活動日は毎回16時ごろに残責(残留責任者)が残留したいか聞くので、その時に残留する意思を伝えてください。
+\end{itemize}
+
+\section{宣伝}
+\begin{itemize}
+  \item 無線に興味ありませんか？アマチュア無線の資格を持った部員が、無線をいじって遊んでいます。興味があればぜひ資格を取ってみてください。\rightarrow 伊藤\bullet 五島まで！
+  \item 電子工作に興味ありませんか？科学部で電子工作をずっとやっている人もいます。Arduino UNOやESP32を使って、いろんなものを作っています。興味があればぜひ一緒にやりましょう。最近はドローンを製作中です。\rightarrow 柏田\bullet 松本まで！
+  \item iOSアプリ開発に興味はありませんか？Appleの学生向けコンテストSwift Student Challenge 2026でWinnerに選ばれた部員もいます。興味があれば部員が丁寧に教えます。\rightarrow 松本まで！
+  \item AIってどういう仕組みで動いているんだろう。そう思ったことはありませんか。科学部には、東京大学松尾岩澤研究所主催のGCI講座やDL基礎講座を修了した部員もいます。興味があればぜひ一緒に勉強しましょう。\rightarrow 柏田 \bullet 松本まで！
+  \item コンピュータってどういう仕組みで動いているんだろう。そう思ったことはありませんか。OSづくりやCコンパイラづくり、CPUづくりなどに取り組んでいる部員もいるので、ぜひ一緒にやりましょう。\rightarrow 柏田 \bullet 松本まで！
+  \item この部紙を一緒に作りませんか？\LaTeX で部紙を作っていて、全てGitHubで管理しています。興味があればぜひ一緒にやりましょう。\rightarrow 松本まで！
+\end{itemize}
+
+  \rightline{（文責：\reflectbox{五島 及び 松本}）}
+\end{document}
